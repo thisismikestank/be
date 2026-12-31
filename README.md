@@ -116,7 +116,6 @@ MIT License © 2025 Michael Stankiewicz
 ## ✉ Contact
 
 Michael Stankiewicz  
-m.stank.mi@gmail.com  
 [LinkedIn](https://linkedin.com/in/mikestank)
 
 
