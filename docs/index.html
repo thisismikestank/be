@@ -307,14 +307,14 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
   if(g.end&&(g.ok>4&&now-g.end>120||now-g.end>900)){drop();tail={y:g.to,t0:now};return}
   requestAnimationFrame(roll)}
  function watch(){if(watching)return;watching=true;let ly=scrollY,rest=performance.now();
-  const look=now=>{if(on||gl){watching=false;return}const y=scrollY,d=y-ly,was=ly;ly=y;
+  const look=now=>{if(on||gl||it.off){watching=false;return}const y=scrollY,d=y-ly,was=ly;ly=y;
    if(d<-.5)it.fwd=0;else if(d>0){it.fwd+=d;rest=now}
    if(d>0&&it.fwd>=10&&!(window===window.top&&window.visualViewport&&visualViewport.scale>1.05)){
     const g=(gaps||(gaps=findGaps())).find(g=>y>=g.from&&was<g.to-innerHeight*.04);
     if(g){watching=false;return carry(g,y<g.to?y:Math.max(was,g.from))}}
    if(!it.touch&&now-rest>300&&now-it.t>300){watching=false;it.fwd=0;return}
    requestAnimationFrame(look)};requestAnimationFrame(look)}
- const begin=()=>{it.t=performance.now();if(!gl)watch()};
+ const begin=()=>{it.off=false;it.t=performance.now();if(!gl)watch()};
  /* taking over from Play in the middle of a change: the change still finishes */
  function yieldTo(){if(!on)return;stop();const g=gapAt(scrollY);if(g)carry(g,scrollY)}
  addEventListener('touchstart',e=>{if(mine(e))return;tail=null;it.touch=it.finger=true;begin()},{passive:true});
@@ -326,7 +326,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
   it.touch=it.finger=false;begin()},{passive:false});
  addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Tab')return drop();
   if(['ArrowDown','PageDown','ArrowUp','PageUp','Home','End'].includes(e.key)||e.key===' '&&!mine(e)){if(gl)return e.preventDefault();tail=null;it.touch=it.finger=false;begin()}});
- addEventListener('click',e=>{if(e.target.closest&&e.target.closest('a[href]'))drop()});
+ addEventListener('click',e=>{if(e.target.closest&&e.target.closest('a[href]')){drop();it.off=true}});
  addEventListener('scroll',()=>{if(tail&&performance.now()-tail.t0<450&&scrollY>tail.y+1)scrollTo({top:tail.y,behavior:'instant'})},{passive:true});
  addEventListener('resize',()=>{fresh();if(gl){gaps=findGaps();const g=gaps[gl.i];if(g)gl.to=g.to}});
  addEventListener('load',fresh);if(document.fonts)document.fonts.ready.then(fresh);
