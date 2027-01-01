@@ -58,7 +58,16 @@ html{background:#1537c4;overscroll-behavior-y:none}html.dusk,html.dusk body{back
 .live .first{margin-top:75vh}.next{margin-top:clamp(64px,10vh,110px)}.live .long{height:290vh}
 .soft .big{margin-top:0}.live .soft{height:185vh}.live .soft .big{position:sticky;top:36vh}.back{display:flex;flex-wrap:wrap;gap:4px 26px;font-weight:600}.back a{display:block;line-height:44px;text-underline-offset:5px}
 nav{margin-bottom:clamp(8px,2.4vh,30px)}.open{padding-top:0}
-@media(min-width:821px){.hold .open{margin-left:46%;padding-top:9vh}.open h1{font-size:clamp(44px,5vw,76px)}}.said{margin:clamp(48px,8vh,84px) 0;max-width:44rem}.said blockquote{margin:0 0 14px;font:500 clamp(23px,2.5vw,34px)/1.28 Archivo,sans-serif;text-wrap:balance}</style></head><body><canvas id="cam" aria-hidden="true"></canvas><main><section class="s" data-shot="tree" id="top"><div class="grow"><div class="hold t"><nav aria-label="Site"><b>Mike Stankiewicz</b><ul><li><a href="#story">Story</a></li><li><a href="#record">Record</a></li><li><a href="#work">Work</a></li></ul></nav><div class="open"><h1>Who I am, not just what I do</h1><p>I lead product teams and coach youth teams. Both come down to bringing out the best in each person.</p></div></div></div><img class="flat" src="img/tree-half.jpg" alt="A bare tree in a wide field, half drawn in white line and half photograph"><div class="t v first" id="story"><h2>What I'm good at</h2><ul class="list"><li><b>Bringing out the best in each person on a team</b><br>No two people need the same thing from me, so I start by finding out what this one needs. Then I look for where their strengths fit with everyone else's.</li><li><b>Earning trust slowly, and keeping it</b><br>I would rather know a few people well than a room full of people a little. If I say I will do it, it gets done.</li><li><b>Asking one more question</b><br>Often the basic one, like where something was decided, even when I am supposed to know. My quick questions are rarely quick.</li><li><b>Turning what a few people know into something everyone can use</b><br>When the answer lives in one person's head, I go and find it, check it, and build it a better home.</li></ul></div></section><div class="pass long" aria-hidden="true"></div><section class="s " data-shot="dome"><img class="flat" src="img/dome-half.jpg" alt="A glass dome, half drawn in white line and half photograph" loading="lazy"><div class="t v soft"><p class="big">Look twice, find what each part is good for, and join it all so it holds.</p></div></section><div class="pass long" aria-hidden="true"></div><section class="s " data-shot="water"><img class="flat" src="img/water.jpg" alt="A brown trout held just above a dark pool, two rings of ripples spreading beneath it" loading="lazy"><div class="t v"><h2>What I love</h2><ul class="list"><li><b>How things connect</b><br>It is how I think most of the time. Two parts cut to meet, two people with more in common than they thought, or the past and the present, joined by a story.</li><li><b>The moment it clicks for someone</b><br>It is usually small. Nobody else in the room notices, but you both do.</li><li><b>What is under the ordinary</b><br>Most people and most problems get interesting on the second look.</li><li><b>Hearing how someone else sees it</b><br>No idea is stupid to me. I like finding out what a person believes, and how they got there.</li></ul></div></section><div class="pass " aria-hidden="true"></div><section class="s " data-shot="street"><img class="flat" src="img/street.jpg" alt="An old brick street leading to distant glass towers in late light" loading="lazy"><div class="t v"><h2>Coaching shows what I'm best at</h2><div class="edits"><div><p class="line">Support <del>the play</del> <ins>your teammates.</ins></p><p>The lesson stayed the same. Now a seven-year-old has someone to picture.</p></div>
+@media(min-width:821px){.hold .open{margin-left:46%;padding-top:9vh}.open h1{font-size:clamp(44px,5vw,76px)}}.said{margin:clamp(48px,8vh,84px) 0;max-width:44rem}.said blockquote{margin:0 0 14px;font:500 clamp(23px,2.5vw,34px)/1.28 Archivo,sans-serif;text-wrap:balance}
+html.held{touch-action:none;overscroll-behavior:none}
+.play{position:fixed;z-index:5;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));display:none;align-items:center;justify-content:center;gap:9px;min-width:52px;height:52px;padding:0;border:1.5px solid #ffffff8c;border-radius:26px;background:#0b1238d9;color:#fff;font:600 16px/1 "Hanken Grotesk",system-ui,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:opacity .5s,right .5s,transform .5s;overflow:hidden}
+.play::before{content:"";position:absolute;inset:0;background:#ffffff47;transform:scaleX(var(--p,0));transform-origin:0 0}.play>*{position:relative}
+.live .play{display:flex}.play svg{width:20px;height:20px;fill:currentColor}.play span{display:none}
+.play .i-pause,.play .i-again,.playing .play .i-play,.ended .play .i-play{display:none}.playing .play .i-pause,.ended .play .i-again{display:block}
+.playing .play{opacity:.5}.play:hover,.play:focus-visible{opacity:1}.play:focus-visible{outline:3px solid #ffd89a;outline-offset:3px}
+@media(max-width:820px){.opening .play{right:50%;transform:translateX(50%)}}
+@media(min-width:821px){.play{right:28px;bottom:28px;padding:0 20px 0 16px}.play span{display:block}}
+</style></head><body><canvas id="cam" aria-hidden="true"></canvas><button class="play" type="button" aria-label="Play"><svg class="i-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.6v14.8a.8.8 0 0 0 1.2.7l12-7.4a.8.8 0 0 0 0-1.4l-12-7.4A.8.8 0 0 0 5 2.6z"/></svg><svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 3h3.8v14H4.500zM11.700 3h3.8v14h-3.8z"/></svg><svg class="i-again" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.200V.4L5 4.400l5 4V5.400a5.200 5.200 0 1 1-5.200 5.200H2.600A7.400 7.400 0 1 0 10 3.200z"/></svg><span>Play</span></button><main><section class="s" data-shot="tree" id="top"><div class="grow"><div class="hold t"><nav aria-label="Site"><b>Mike Stankiewicz</b><ul><li><a href="#story">Story</a></li><li><a href="#record">Record</a></li><li><a href="#work">Work</a></li></ul></nav><div class="open"><h1>Who I am, not just what I do</h1><p>I lead product teams and coach youth teams. Both come down to bringing out the best in each person.</p></div></div></div><img class="flat" src="img/tree-half.jpg" alt="A bare tree in a wide field, half drawn in white line and half photograph"><div class="t v first" id="story"><h2>What I'm good at</h2><ul class="list"><li><b>Bringing out the best in each person on a team</b><br>No two people need the same thing from me, so I start by finding out what this one needs. Then I look for where their strengths fit with everyone else's.</li><li><b>Earning trust slowly, and keeping it</b><br>I would rather know a few people well than a room full of people a little. If I say I will do it, it gets done.</li><li><b>Asking one more question</b><br>Often the basic one, like where something was decided, even when I am supposed to know. My quick questions are rarely quick.</li><li><b>Turning what a few people know into something everyone can use</b><br>When the answer lives in one person's head, I go and find it, check it, and build it a better home.</li></ul></div></section><div class="pass long" aria-hidden="true"></div><section class="s " data-shot="dome"><img class="flat" src="img/dome-half.jpg" alt="A glass dome, half drawn in white line and half photograph" loading="lazy"><div class="t v soft"><p class="big">Look twice, find what each part is good for, and join it all so it holds.</p></div></section><div class="pass long" aria-hidden="true"></div><section class="s " data-shot="water"><img class="flat" src="img/water.jpg" alt="A brown trout held just above a dark pool, two rings of ripples spreading beneath it" loading="lazy"><div class="t v"><h2>What I love</h2><ul class="list"><li><b>How things connect</b><br>It is how I think most of the time. Two parts cut to meet, two people with more in common than they thought, or the past and the present, joined by a story.</li><li><b>The moment it clicks for someone</b><br>It is usually small. Nobody else in the room notices, but you both do.</li><li><b>What is under the ordinary</b><br>Most people and most problems get interesting on the second look.</li><li><b>Hearing how someone else sees it</b><br>No idea is stupid to me. I like finding out what a person believes, and how they got there.</li></ul></div></section><div class="pass " aria-hidden="true"></div><section class="s " data-shot="street"><img class="flat" src="img/street.jpg" alt="An old brick street leading to distant glass towers in late light" loading="lazy"><div class="t v"><h2>Coaching shows what I'm best at</h2><div class="edits"><div><p class="line">Support <del>the play</del> <ins>your teammates.</ins></p><p>The lesson stayed the same. Now a seven-year-old has someone to picture.</p></div>
 <div><p class="line"><del>Keep your eye on the ball.</del> <ins style="display:block">Give your teammate an option.</ins></p><p>Whoever has the ball needs everyone else to work even harder. Get open. Clear them some space. Be the first one back when it's lost.</p></div></div><p class="after">It's the same at work. I notice what someone already gets right, give them the next thing to try, then step back. At GumGum, someone I mentored grew into a role the company hadn't had before. The best part is when they don't need me there.</p></div></section><div class="pass long" aria-hidden="true"></div><section class="s " data-shot="blue"><img class="flat" src="img/blue.jpg" alt="Downtown at blue hour, the first windows lit" loading="lazy"><div class="t v" id="record"><h2>The record so far</h2><ul class="stats"><li><span class="num">$1.2M</span><span>added in annual revenue by a machine learning system that filters low-value ad requests. It also cut $511K a year in infrastructure cost.</span><span>GumGum</span></li><li><span class="num">80%</span><span>of inbound support triage automated, which brought the average time to resolve a ticket down 40%.</span><span>GumGum</span></li><li><span class="num">25%</span><span>lift in ad revenue across 39 media brands, from redesigned ads and header bidding, which lets more buyers compete for each ad space.</span><span>Outside</span></li><li><span class="num">20%</span><span>more publisher revenue from dynamic pricing that used machine learning.</span><span>Sovrn</span></li><li><span class="num">2</span><span>promotions in under 18 months, from support engineer to product manager.</span><span>Sovrn</span></li></ul><figure class="said"><blockquote>“He listens, takes the time to understand the problems and comes up with great solutions…”</blockquote><figcaption>Erik H., Director, Product Management<br>My manager at GumGum</figcaption></figure><ol class="path"><li><span>2009 to 2010</span><div><b>Lacrosse player</b>College of Wooster, two-year starter</div></li><li><span>2011 to 2012</span><div><b>Lacrosse player, then captain</b>Grand Valley State University, captain in 2012, first team <span style="white-space:nowrap">All-American</span> both years</div></li><li><span>2011 to 2014</span><div><b>Behavioral support</b>Mental health services</div></li><li><span>2011 to 2015</span><div><b>Defensive coordinator, then head coach</b>East Grand Rapids High School lacrosse, head coach from 2013</div></li><li><span>2013</span><div><b>Psychology and religious studies</b>Grand Valley State University</div></li><li><span>2014 to 2015</span><div><b>Defensive coordinator</b>Davenport University lacrosse</div></li><li><span>2014 to 2015</span><div><b>Director of events, Michigan</b>True Lacrosse, the day job</div></li><li><span>2015 to 2018</span><div><b>Business development operations</b>Coyote Logistics</div></li><li><span>2018</span><div><b>Full-stack web bootcamp</b>University of Denver</div></li><li><span>2018 to 2021</span><div><b>Support engineer to product manager</b>Sovrn Holdings</div></li><li><span>2021 to 2022</span><div><b>Product manager</b>Outside Inc.</div></li><li><span>2022 to 2025</span><div><b>Product manager, then senior</b>GumGum</div></li><li><span>2024 to now</span><div><b>Youth coach</b>Baseball, and travel hockey since 2026</div></li><li><span>2025 to now</span><div><b>Senior digital product owner</b>Ally Financial</div></li></ol></div></section><div class="pass " aria-hidden="true"></div><section class="s " data-shot="rink"><img class="flat" src="img/rink.jpg" alt="A sheet of ice laid in the snow under dark pines and mountains at dusk" loading="lazy"><div class="t v dim" id="work"><div class="pin"><h2>Things I've built</h2><p class="lead">When something interests me, I usually end up making a version of it.</p></div></div></section><div class="pass longer" aria-hidden="true"></div><section class="s " data-shot="fly"><img class="flat" src="img/fly-half.jpg" alt="A hand-tied fly in a vice, half drawn in line and thread and half photograph" loading="lazy"><div class="t v"><ul class="list made"><li><b>A workbench for support engineers</b><br>AdMod Workbench, a reusable configuration platform that cut implementation time by 1.5 hours per developer per day. GumGum.</li><li><b>A front door for publishers</b><br>A publisher portal rebuilt in React with self-serve reporting. Inbound support tickets fell 30%. GumGum.</li><li><b>Practice planner</b><br>A phone app that helps a volunteer coach plan, run and learn from every practice.</li><li><b>A thinking partner for product work</b><br>I am still building this one, with AI. Ask it a question and it gathers what is known, marks what is only assumed, and lays out the options and risks. The decision stays with a person.</li></ul></div></section><div class="pass long" aria-hidden="true"></div><section class="s " data-shot="night"><img class="flat" src="img/night-half.jpg" alt="An old office building at night, half drawn in white line and half photograph" loading="lazy"><div class="t v end"><div><h2>That's the end. You can still say hello.</h2><a class="btn" href="https://linkedin.com/in/mikestank">LinkedIn</a><ul class="back"><li><a href="#top">Start</a></li><li><a href="#story">Story</a></li><li><a href="#record">Record</a></li><li><a href="#work">Work</a></li></ul></div><img class="me" src="img/mike.jpg" width="720" height="960" alt="Mike grinning in a wool hat and sunglasses, frost in the beard" loading="lazy"></div></section></main><script src="lines.js"></script><script>
 (()=>{
 const L=window.LINES;if(!L||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
@@ -206,20 +215,122 @@ function cut(k,n,t,a,b){const A=lerp(S[k].b,S[k].out,leave(Math.min(t,.7))),B=le
 
 const secs=[...document.querySelectorAll('.s')],gaps=[...document.querySelectorAll('.pass')],grow=document.querySelector('.grow');
 let tick=false;function ask(){if(!tick){tick=true;requestAnimationFrame(frame)}}
-function frame(){tick=false;const vh=hold.clientHeight||innerHeight;document.documentElement.classList.toggle('dusk',scrollY>document.body.scrollHeight*.6);g.setTransform(D,0,0,D,0,0);ground(BLUE,1);
- const gr=grow.getBoundingClientRect(),p=-gr.top/(gr.height-vh);
+window.__vy=null;const at=e=>{const r=e.getBoundingClientRect(),o=window.__vy==null?0:scrollY-window.__vy;return{top:r.top+o,bottom:r.bottom+o,height:r.height}};
+function frame(){tick=false;const vh=hold.clientHeight||innerHeight;document.documentElement.classList.toggle('dusk',(window.__vy??scrollY)>document.body.scrollHeight*.6);g.setTransform(D,0,0,D,0,0);ground(BLUE,1);
+ const gr=at(grow),p=-gr.top/(gr.height-vh);
  if(p<1)opening(cl(p),vh);
  else for(let i=0;i<secs.length;i++){
-  const k=order[i],r=secs[i].getBoundingClientRect(),n=gaps[i]&&gaps[i].getBoundingClientRect(),st=n?n.top-vh*.55:1e9,en=n?n.bottom-vh*.55:1e9;
-  if(st>0){const s0=i?gaps[i-1].getBoundingClientRect().bottom-vh*.55:gr.bottom-vh,len=(n?st:r.bottom-vh)-s0;photo(k,lerp(S[k].a,S[k].b,ease(cl(-s0/Math.max(1,len)))));break}
+  const k=order[i],r=at(secs[i]),n=gaps[i]&&at(gaps[i]),st=n?n.top-vh*.55:1e9,en=n?n.bottom-vh*.55:1e9;
+  if(st>0){const s0=i?at(gaps[i-1]).bottom-vh*.55:gr.bottom-vh,len=(n?st:r.bottom-vh)-s0;photo(k,lerp(S[k].a,S[k].b,ease(cl(-s0/Math.max(1,len)))));break}
   if(en>0){pass[k](cl(-st/(en-st)));break}
  }
- for(let i=0;i<secs.length;i++)for(const t of secs[i].querySelectorAll('.v')){const r=t.getBoundingClientRect(),v=ph(r.top,vh*1.4,vh*.98)*ph(r.bottom,-vh*.3,vh*.12);ground(S[order[i]].veil,v*(t.matches('.end')?.6:t.matches('.soft')?.7:t.matches('.dim')?.34:.86))}
+ for(let i=0;i<secs.length;i++)for(const t of secs[i].querySelectorAll('.v')){const r=at(t),v=ph(r.top,vh*1.4,vh*.98)*ph(r.bottom,-vh*.3,vh*.12);ground(S[order[i]].veil,v*(t.matches('.end')?.6:t.matches('.soft')?.7:t.matches('.dim')?.34:.86))}
 }
 size();get('tree');frame();document.fonts&&document.fonts.ready.then(ask);
 addEventListener('scroll',ask,{passive:true});/* phones resize the page while it opens, without changing its width: always redraw, and re-measure if the canvas changed */
 let lw=innerWidth;const fit=()=>{if(innerWidth!==lw||Math.abs(cv.clientHeight-H)>1){lw=innerWidth;size();warm()}ask()};
 addEventListener('resize',fit);new ResizeObserver(fit).observe(cv);new ResizeObserver(fit).observe(hold);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('struck');io.unobserve(e.target)}}),{rootMargin:'0px 0px -22% 0px',threshold:.6});document.querySelectorAll('.edits .line').forEach(e=>io.observe(e));new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{threshold:.5}).observe(document.querySelector('.me'));
+
+/* Play: the page scrolls itself. It stops where there is something to read, for as long as the words take at an
+   average adult reading speed, and moves on. Any scroll, touch or scroll key hands the page back. */
+{const B=document.body,btn=document.querySelector('.play'),lab=btn.querySelector('span'),WPS=238/60,SETTLE=1.1,PASS=.5,root=document.documentElement;
+ let on=false,y=0,v=0,last=0,t0=0,stops=[],i=0,wait=0,hold=1,left0=null,lock=null;
+ const bar=p=>btn.style.setProperty('--p',p.toFixed(3));
+ const max=()=>root.scrollHeight-innerHeight,top=e=>e.getBoundingClientRect().top+scrollY,count=e=>(e.innerText.match(/\S+/g)||[]).length;
+ const name=()=>{const s=on?'Pause':B.classList.contains('ended')?'Replay':'Play';lab.textContent=s;btn.setAttribute('aria-label',s)};
+ /* where to stop from here on, and for how long: as much as fits on one screen at a time */
+ function plan(from){const vh=innerHeight,out=[],items=[];
+  document.querySelectorAll('main .v').forEach(s=>{
+   if(s.matches('.soft,.dim')){const e=s.querySelector('.big,.pin'),st=parseFloat(getComputedStyle(e).top)||0,a=top(s)-st,room=s.offsetHeight-e.offsetHeight;out.push({y:a+room*.45,w:count(e),lo:a,hi:a+room});return}
+   if(s.matches('.end'))return;
+   s.querySelectorAll('h2,.list>li,.stats>li,.path>li,.said,.edits>div,.after,.lead').forEach(e=>{const a=top(e);items.push({a,b:a+e.offsetHeight,w:count(e)})})});
+  items.sort((p,q)=>p.a-q.a);
+  const head=vh*.1,foot=vh-84;let k=items.findIndex(t=>t.a>=from-2);if(k<0)k=items.length;
+  const first=items[k]&&items[k].b<=from+foot?from:null;
+  while(k<items.length){let Y=out.now===undefined&&first!==null?first:items[k].a-head,w=0,n=k;out.now=1;while(n<items.length&&items[n].b<=Y+foot){w+=items[n].w;n++}if(n===k){w=items[k].w;n++}
+   /* settle the block in the middle of the screen when there is room to spare */
+   const h=items[n-1].b-items[k].a;if(Y!==first&&h<foot-head)Y=items[k].a-Math.max(head,(foot-h)*.42);
+   out.push({y:Y,w});k=n}
+  const m=max();return out.filter(s=>(s.hi||s.y)>from-2).map(s=>({y:Math.min(m,Math.max(s.y,s.hi&&from>s.y?from:0)),t:s.w/WPS+SETTLE})).filter(s=>s.y>=from-2&&s.y<m-4).sort((p,q)=>p.y-q.y)}
+ const zones=()=>[...document.querySelectorAll('.pass,.grow')].map(e=>{const a=top(e)-(e.matches('.grow')?0:innerHeight*.55);return[a,a+e.offsetHeight]});
+ let Z=[];
+ function stop(){if(!on)return;on=false;left0=wait>0?{y:scrollY,t:wait}:null;bar(0);B.classList.remove('playing');name();if(lock){lock.release().catch(()=>{});lock=null}}
+ function go(){drop();if(y>=max()-2||scrollY>=max()-2){scrollTo({top:0,behavior:'instant'})}
+  B.classList.remove('ended');on=true;y=scrollY;v=0;i=0;wait=0;Z=zones();stops=plan(y);
+  /* paused part way through reading: only the rest of that time is left */
+  if(left0&&Math.abs(left0.y-y)<4&&stops[0]&&stops[0].y<=y+2)stops[0].t=left0.t;
+  B.classList.add('playing');name();t0=last=performance.now();requestAnimationFrame(step);
+  if(navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{if(on)lock=l;else l.release()}).catch(()=>{})}
+ function step(now){if(!on)return;const dt=Math.min(.06,(now-last)/1000);last=now;
+  if(now-t0<300){if(Math.abs(scrollY-y)>2)y=scrollY}else if(Math.abs(scrollY-y)>12)return stop();
+  if(wait>0){wait-=dt;bar(wait>0?1-wait/hold:0);return requestAnimationFrame(step)}
+  const vh=innerHeight,end=max(),s=stops[i],to=s?s.y:end,left=to-y,acc=vh*.7;
+  if(left<=.6){y=to;v=0;scrollTo({top:y,behavior:'instant'});if(!s){B.classList.add('ended');return stop()}wait=hold=s.t;i++;return requestAnimationFrame(step)}
+  const cruise=vh*(Z.some(z=>y>=z[0]&&y<z[1])?PASS:.5),want=Math.min(cruise,Math.sqrt(2*acc*left));
+  v=want>v?Math.min(want,v+acc*dt):want;y=Math.min(to,y+Math.max(v,12)*dt);scrollTo({top:y,behavior:'instant'});requestAnimationFrame(step)}
+ btn.addEventListener('click',()=>on?stop():go());
+ const mine=e=>btn.contains(e.target);
+ addEventListener('wheel',()=>yieldTo(),{passive:true});
+ ['touchstart','pointerdown'].forEach(k=>addEventListener(k,e=>{if(!mine(e))yieldTo()},{passive:true}));
+ addEventListener('keydown',e=>{if(['Tab','Escape'].includes(e.key))stop();else if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End'].includes(e.key)||e.key===' '&&!mine(e))yieldTo()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+ addEventListener('resize',()=>{if(on){Z=zones();stops=plan(y);i=0;if(wait>0&&stops[0]&&stops[0].y<=y+2)i=1}});
+ const mark=()=>{B.classList.toggle('opening',scrollY<innerHeight*.5);if(!on&&B.classList.contains('ended')&&scrollY<max()-40){B.classList.remove('ended');name()}};
+ addEventListener('scroll',mark,{passive:true});mark();
+ /* Scrolling by hand: the words are the visitor's, the photo changes play themselves. Going forward past the end of a
+    passage starts the change at once, and it runs to the next passage on its own clock at one steady pace. Until it
+    lands, swipes, wheels and keys do nothing. Going back up is always by hand. */
+ let gaps=null,gl=null,tail=null,it={fwd:0,touch:false,wheel:false,t:0},watching=false,wl={t:0,d:0};
+ const fresh=()=>gaps=null;
+ function findGaps(){const vh=innerHeight,z=zones(),st=plan(0).map(s=>s.y),m=max(),out=[],last=[];
+  document.querySelectorAll('main .v').forEach(s=>{if(s.matches('.soft,.dim,.end'))return;s.querySelectorAll('.list>li,.stats>li,.path>li,.said,.edits>div,.after,.lead').forEach(e=>last.push(top(e)+e.offsetHeight))});
+  const pts=[0,...st,m];
+  for(let k=0;k<pts.length-1;k++){const a=pts[k],b=pts[k+1];if(!z.some(q=>q[0]<b-vh*.2&&q[1]>a+vh*.2&&Math.min(b,q[1])-Math.max(a,q[0])>vh*.5))continue;
+   const bot=Math.max(0,...last.filter(e=>e>a&&e<a+vh*1.05));
+   out.push({from:k?Math.max(a+vh*.14,bot?bot-vh*.3:a+vh*.25):vh*.06,to:b})}
+  return out}
+ const gapAt=y=>(gaps||(gaps=findGaps())).find(g=>y>=g.from&&y<g.to-innerHeight*.04);
+ const halt=e=>{if(e.cancelable)e.preventDefault()};
+ function hold2(yes){root.classList.toggle('held',yes);
+  /* also ends an iPhone swipe's coasting; skipped where a visible scrollbar would vanish and shift the page */
+  if(yes?innerWidth===root.clientWidth:true)root.style.overflow=yes?'hidden':'';
+  (yes?addEventListener:removeEventListener)('touchmove',halt,{passive:false})}
+ function drop(){if(gl){gl=null;window.__vy=null;hold2(false);ask()}tail=null;it.fwd=0}
+ function carry(g,from){const now=performance.now();gl={i:gaps.indexOf(g),to:g.to,y:from,v:innerHeight*PASS*.6,last:now,end:0,ok:0};it.fwd=0;tail=null;hold2(true);requestAnimationFrame(roll)}
+ function roll(now){const g=gl;if(!g)return;const vh=innerHeight,dt=Math.min(.05,Math.max(0,(now-g.last)/1000));g.last=now;
+  const left=g.to-g.y;
+  if(left>.6){g.v=Math.min(vh*PASS,g.v+vh*.6*dt,Math.max(12,Math.sqrt(2*vh*.8*left)));g.y=Math.min(g.to,g.y+g.v*dt)}
+  else{g.y=g.to;g.end=g.end||now;g.ok=Math.abs(scrollY-g.to)<2?g.ok+1:0}
+  /* the picture follows this clock, wherever a phone's own scrolling says the page is */
+  window.__vy=g.y;scrollTo({top:g.y,behavior:'instant'});ask();
+  if(g.end&&(g.ok>4&&now-g.end>120||now-g.end>900)){drop();tail={y:g.to,t0:now};return}
+  requestAnimationFrame(roll)}
+ function watch(){if(watching)return;watching=true;let ly=scrollY,rest=performance.now();
+  const look=now=>{if(on||gl){watching=false;return}const y=scrollY,d=y-ly,was=ly;ly=y;
+   if(d<-.5)it.fwd=0;else if(d>0){it.fwd+=d;rest=now}
+   if(d>0&&it.fwd>=10&&!(window===window.top&&window.visualViewport&&visualViewport.scale>1.05)){
+    const g=(gaps||(gaps=findGaps())).find(g=>y>=g.from&&was<g.to-innerHeight*.04);
+    if(g){watching=false;return carry(g,y<g.to?y:Math.max(was,g.from))}}
+   if(!it.touch&&now-rest>300&&now-it.t>300){watching=false;it.fwd=0;return}
+   requestAnimationFrame(look)};requestAnimationFrame(look)}
+ const begin=()=>{it.t=performance.now();if(!gl)watch()};
+ /* taking over from Play in the middle of a change: the change still finishes */
+ function yieldTo(){if(!on)return;stop();const g=gapAt(scrollY);if(g)carry(g,scrollY)}
+ addEventListener('touchstart',e=>{if(mine(e))return;tail=null;it.touch=it.finger=true;begin()},{passive:true});
+ ['touchend','touchcancel'].forEach(k=>addEventListener(k,e=>{if(!e.touches.length){it.touch=false;it.t=performance.now()}},{passive:true}));
+ addEventListener('touchmove',()=>begin(),{passive:true});
+ addEventListener('wheel',e=>{if(e.ctrlKey)return;if(gl)return halt(e);const now=performance.now(),d=e.deltaY*(e.deltaMode?18:1),neu=now-wl.t>140||d*wl.d<0||Math.abs(d)>Math.abs(wl.d)*1.6+4;wl={t:now,d};if(!d)return;
+  /* what is left of a trackpad swipe shouldn't push past the passage it just reached */
+  if(tail){if(neu||now-tail.t0>1200)tail=null;else{if(e.cancelable)e.preventDefault();else scrollTo({top:tail.y,behavior:'instant'});return}}
+  it.touch=it.finger=false;begin()},{passive:false});
+ addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Tab')return drop();
+  if(['ArrowDown','PageDown','ArrowUp','PageUp','Home','End'].includes(e.key)||e.key===' '&&!mine(e)){if(gl)return e.preventDefault();tail=null;it.touch=it.finger=false;begin()}});
+ addEventListener('click',e=>{if(e.target.closest&&e.target.closest('a[href]'))drop()});
+ addEventListener('scroll',()=>{if(tail&&performance.now()-tail.t0<450&&scrollY>tail.y+1)scrollTo({top:tail.y,behavior:'instant'})},{passive:true});
+ addEventListener('resize',()=>{fresh();if(gl){gaps=findGaps();const g=gaps[gl.i];if(g)gl.to=g.to}});
+ addEventListener('load',fresh);if(document.fonts)document.fonts.ready.then(fresh);
+ window.__gaps=()=>({g:findGaps(),vh:innerHeight,busy:!!gl});
+ window.__plan=()=>({stops:plan(0),max:max()})}
 addEventListener('load',()=>{order.forEach(get);warm();ask()});
 })();</script></body></html>
